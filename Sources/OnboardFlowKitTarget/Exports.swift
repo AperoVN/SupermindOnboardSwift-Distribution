@@ -1,7 +1,7 @@
 // Re-export the OnboardFlowKit binary module + dependencies
 // so consumers can `import OnboardFlowKitTarget` and get all
-// public API + RevenueCat / SupermindCMSSwift types.
+// public API + RevenueMonkey / SupermindCMSSwift types.
 @_exported import OnboardFlowKit
-@_exported import RevenueCat
-@_exported import RevenueCatUI
+@_exported import RevenueMonkey
+@_exported import RevenueMonkeyUI
 @_exported import SupermindCMSSwift

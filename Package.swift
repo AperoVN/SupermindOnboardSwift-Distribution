@@ -1,7 +1,7 @@
 // swift-tools-version: 5.9
 //
 // DivKit + VGSL + LayoutKit are EMBEDDED in the binary (no external dep needed).
-// Only RevenueCat and SupermindCMS remain as external SPM dependencies since
+// Only RevenueMonkey and SupermindCMS remain as external SPM dependencies since
 // they are @_exported to consumers.
 
 import PackageDescription
@@ -18,22 +18,23 @@ let package = Package(
         )
     ],
     dependencies: [
-        // RevenueCat pinned as `from:` so consumer apps can bump minor/patch without SPM conflict.
-        // Binary compiled against $REVENUECAT_VERSION; RevenueCat 5.x maintains ABI within major.
-        .package(url: "https://github.com/RevenueCat/purchases-ios-spm", from: "5.94.0"),
+        // RevenueMonkey:  so host apps can take newer 1.x releases without an SPM conflict.
+        // The binary is compiled against 1.0.0 (library evolution enabled).
+        .package(url: "https://github.com/Superminds-App/RevenueMonkeySwift-Distribution", from: "1.0.0"),
         .package(url: "https://github.com/AperoVN/SupermindCMSSwift-Distribution", exact: "1.0.2")
     ],
     targets: [
         .binaryTarget(
             name: "OnboardFlowKitBinary",
-            url: "https://github.com/AperoVN/SupermindOnboardSwift-Distribution/releases/download/1.4.11/OnboardFlowSDK-1.4.11.zip",
-            checksum: "975327de64d0b8a7d87c15a8b162a97a23670cd0fb86205dc8920c22d9516124"
+            url: "https://github.com/AperoVN/SupermindOnboardSwift-Distribution/releases/download/1.5.0/OnboardFlowSDK-1.5.0.zip",
+            checksum: "4eb3cb13eef1bae1a34934f24c427b5753b1b0d4e643ca42a7401d37cbe3eada"
         ),
         .target(
             name: "OnboardFlowKitTarget",
             dependencies: [
                 "OnboardFlowKitBinary",
-                .product(name: "RevenueCatUI", package: "purchases-ios-spm"),
+                .product(name: "RevenueMonkey", package: "RevenueMonkeySwift-Distribution"),
+                .product(name: "RevenueMonkeyUI", package: "RevenueMonkeySwift-Distribution"),
                 .product(name: "SupermindCMSSwift", package: "SupermindCMSSwift-Distribution")
             ],
             path: "Sources/OnboardFlowKitTarget"
