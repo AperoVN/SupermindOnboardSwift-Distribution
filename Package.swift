@@ -26,8 +26,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "OnboardFlowKitBinary",
-            url: "https://github.com/AperoVN/SupermindOnboardSwift-Distribution/releases/download/1.5.0/OnboardFlowSDK-1.5.0.zip",
-            checksum: "4eb3cb13eef1bae1a34934f24c427b5753b1b0d4e643ca42a7401d37cbe3eada"
+            url: "https://github.com/AperoVN/SupermindOnboardSwift-Distribution/releases/download/1.6.0/OnboardFlowSDK-1.6.0.zip",
+            checksum: "120870ae193644a6ac161eed5fdaa874594a028792ae37516c2aebc2fe468be0"
         ),
         .target(
             name: "OnboardFlowKitTarget",
